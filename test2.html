@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>کافه سکوت | Silence Café</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap');
+    
+    :root {
+      --bg-color: #f8f5f2;
+      --text-color: #333333;
+      --primary: #a38f78;
+      --secondary: #d8c7b5;
+      --accent: #6b5b4d;
+      --menu-bg: #fff9f2;
+      --header-bg: rgba(255, 255, 255, 0.1);
+      --header-scrolled: rgba(45, 45, 45, 0.85);
+      --special-offer: #d8c7b5;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      background: linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.15)), 
+                  url('Coffee Cup Background Banner.png') no-repeat center center/cover;
+      height: 100vh;
+      min-height: 600px;
+      color: white;
+      text-align: center;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+    }
+
+    .sticky-header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1rem;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 1000;
+      transition: all 0.5s ease;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .sticky-header.scrolled {
+      background: var(--header-scrolled);
+      padding: 0.8rem;
+    }
+
+    .header-content {
+      margin-top: -100px;
+      transition: all 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    .logo {
+      font-family: 'Vazirmatn', sans-serif;
+      font-weight: 700;
+      font-size: 4rem;
+      letter-spacing: -2px;
+      margin-bottom: 0.5rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      color: white;
+    }
+
+    .logo-sub {
+      font-weight: 300;
+      font-size: 1.2rem;
+      letter-spacing: 5px;
+      margin-bottom: 2rem;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      font-weight: 500;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      transition: all 0.3s ease;
+      border-radius: 20px;
+    }
+
+    nav a:hover {
+      background-color: rgba(255,255,255,0.15);
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--primary);
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    .btn:hover {
+      background-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .btn-more {
+      display: inline-block;
+      color: var(--primary);
+      padding: 0.5rem 1.5rem;
+      border-radius: 20px;
+      font-weight: 500;
+      border: 1px solid var(--primary);
+      transition: all 0.3s;
+      text-decoration: none;
+      margin-top: 1rem;
+    }
+
+    .btn-more:hover {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    section {
+      padding: 5rem 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      scroll-margin-top: 80px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 3rem;
+      color: var(--accent);
+      position: relative;
+    }
+
+    .section-title:after {
+      content: "";
+      display: block;
+      width: 80px;
+      height: 3px;
+      background: var(--primary);
+      margin: 1rem auto;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .menu-item {
+      background: var(--menu-bg);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: all 0.3s;
+      border: 1px solid rgba(0,0,0,0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .menu-item:before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--primary);
+    }
+
+    .menu-item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+
+    .menu-item h3 {
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+      text-align: center;
+    }
+
+    .menu-item img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      filter: none;
+    }
+
+    .menu-list {
+      width: 100%;
+    }
+
+    .menu-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 0;
+      border-bottom: 1px dashed var(--secondary);
+    }
+
+    .menu-list-item:last-child {
+      border-bottom: none;
+    }
+
+    .item-name {
+      font-weight: 500;
+    }
+
+    .item-price {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .item-info {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .special-offers {
+      background-color: var(--special-offer);
+      padding: 4rem 1.5rem;
+      margin: 3rem 0;
+    }
+
+    .special-offers-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .offer-cards {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .offer-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      width: 350px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      text-align: center;
+      transition: all 0.3s;
+      border: 1px solid rgba(0,0,0,0.05);
+      position: relative;
+    }
+
+    .offer-card:before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--primary);
+    }
+
+    .offer-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+
+    .offer-card h3 {
+      color: var(--accent);
+      margin-bottom: 1rem;
+      font-size: 1.4rem;
+    }
+
+    .offer-price {
+      display: inline-block;
+      background-color: var(--primary);
+      color: white;
+      padding: 0.5rem 1.5rem;
+      border-radius: 20px;
+      font-weight: 500;
+      margin-top: 1rem;
+    }
+
+    .offer-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background-color: #e74c3c;
+      color: white;
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    form {
+      max-width: 500px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    input, textarea, select {
+      padding: 1rem;
+      border: 1px solid var(--secondary);
+      border-radius: 8px;
+      font-family: inherit;
+      background: white;
+      width: 100%;
+    }
+
+    input[type="submit"] {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    input[type="submit"]:hover {
+      background-color: var(--accent);
+    }
+
+    footer {
+      background-color: var(--accent);
+      color: white;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .footer-logo {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-info {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 768px) {
+      .header-content {
+        margin-top: -50px;
+      }
+      
+      .logo {
+        font-size: 2.5rem;
+      }
+      
+      nav {
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .offer-cards {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .offer-card {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sticky-header" id="stickyHeader">
+    <nav>
+      <a href="#menu-section">منو</a>
+      <a href="#special-offers">پیشنهاد ویژه</a>
+      <a href="#about-section">درباره ما</a>
+      <a href="#contact-section">تماس</a>
+      <a href="#footer">اطلاعات بیشتر</a>
+    </nav>
+  </div>
+
+  <header>
+    <div class="header-content">
+      <div class="logo">سکوت</div>
+      <div class="logo-sub">SILENCE CAFÉ</div>
+      <a href="#contact-section" class="btn">رزرو آنلاین</a>
+    </div>
+  </header>
+
+  <section id="menu-section" class="menu">
+    <h2 class="section-title">منوی کافه</h2>
+    <div class="menu-grid">
+      <!-- قهوه های ویژه -->
+      <div class="menu-item">
+        <h3>قهوه های ویژه</h3>
+        <div class="menu-list">
+          <div class="menu-list-item">
+            <span class="item-name">اسپرسو</span>
+            <div class="item-info">
+              <span class="item-price">45,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/espresso-cup.png" alt="اسپرسو">
+            </div>
+          </div>
+          <div class="menu-list-item">
+            <span class="item-name">لاته</span>
+            <div class="item-info">
+              <span class="item-price">55,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/latte.png" alt="لاته">
+            </div>
+          </div>
+          <div class="menu-list-item">
+            <span class="item-name">کاپوچینو</span>
+            <div class="item-info">
+              <span class="item-price">50,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/cappuccino.png" alt="کاپوچینو">
+            </div>
+          </div>
+          <div class="menu-list-item">
+            <span class="item-name">آمریکانو</span>
+            <div class="item-info">
+              <span class="item-price">40,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/americano.png" alt="آمریکانو">
+            </div>
+          </div>
+          <div class="menu-list-item">
+            <span class="item-name">موکا</span>
+            <div class="item-info">
+              <span class="item-price">60,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/mocha.png" alt="موکا">
+            </div>
+          </div>
+          <div class="menu-list-item">
+            <span class="item-name">فلت وایت</span>
+            <div class="item-info">
+              <span class="item-price">52,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/flat-white.png" alt="فلت وایت">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- چای‌های گیاهی -->
+      <div class="menu-item">
+        <h3>چای‌های گیاهی</h3>
+        <div class="menu-list">
+          <div class="menu-list-item">
+            <span class="item-name">چای سیاه</span>
+            <div class="item-info">
+              <span class="item-price">25,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/tea.png" alt="چای سیاه">
+            </div>
+          </div>
+          <div class="menu-list-item">
+            <span class="item-name">چای سبز</span>
+            <div class="item-info">
+              <span class="item-price">30,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/green-tea.png" alt="چای سبز">
+            </div>
+          </div>
+          <div class="menu-list-item">
+            <span class="item-name">بابونه</span>
+            <div class="item-info">
+              <span class="item-price">28,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/chamomile.png" alt="بابونه">
+            </div>
+          </div>
+          <div class="menu-list-item">
+            <span class="item-name">نعناع</span>
+            <div class="item-info">
+              <span class="item-price">27,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/mint.png" alt="نعناع">
+            </div>
+          </div>
+          <div class="menu-list-item">
+            <span class="item-name">دارچین</span>
+            <div class="item-info">
+              <span class="item-price">32,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/cinnamon.png" alt="دارچین">
+            </div>
+          </div>
+          <div class="menu-list-item">
+            <span class="item-name">زنجبیل</span>
+            <div class="item-info">
+              <span class="item-price">35,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/ginger.png" alt="زنجبیل">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- صبحانه‌ها -->
+      <div class="menu-item">
+        <h3>صبحانه‌ها</h3>
+        <div class="menu-list">
+          <div class="menu-list-item">
+            <span class="item-name">صبحانه انگلیسی</span>
+            <div class="item-info">
+              <span class="item-price">120,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/breakfast.png" alt="صبحانه انگلیسی">
+            </div>
+          </div>
+          <div class="menu-list-item">
+            <span class="item-name">صبحانه فرانسوی</span>
+            <div class="item-info">
+              <span class="item-price">110,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/croissant.png" alt="صبحانه فرانسوی">
+            </div>
+          </div>
+          <div class="menu-list-item">
+            <span class="item-name">صبحانه ایرانی</span>
+            <div class="item-info">
+              <span class="item-price">95,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/persian.png" alt="صبحانه ایرانی">
+            </div>
+          </div>
+          <div class="menu-list-item">
+            <span class="item-name">نان تست آووکادو</span>
+            <div class="item-info">
+              <span class="item-price">85,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/avocado-toast.png" alt="نان تست آووکادو">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- دسرها -->
+      <div class="menu-item">
+        <h3>دسرها</h3>
+        <div class="menu-list">
+          <div class="menu-list-item">
+            <span class="item-name">چیزکیک</span>
+            <div class="item-info">
+              <span class="item-price">75,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/cheesecake.png" alt="چیزکیک">
+            </div>
+          </div>
+          <div class="menu-list-item">
+            <span class="item-name">تیرامیسو</span>
+            <div class="item-info">
+              <span class="item-price">80,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/tiramisu.png" alt="تیرامیسو">
+            </div>
+          </div>
+          <div class="menu-list-item">
+            <span class="item-name">پنکیک</span>
+            <div class="item-info">
+              <span class="item-price">65,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/pancake.png" alt="پنکیک">
+            </div>
+          </div>
+          <div class="menu-list-item">
+            <span class="item-name">کیک هویج</span>
+            <div class="item-info">
+              <span class="item-price">70,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/carrot-cake.png" alt="کیک هویج">
+            </div>
+          </div>
+          <div class="menu-list-item">
+            <span class="item-name">براونی</span>
+            <div class="item-info">
+              <span class="item-price">68,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/brownie.png" alt="براونی">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- کافئین دارها -->
+      <div class="menu-item">
+        <h3>کافئین دارها</h3>
+        <div class="menu-list">
+          <div class="menu-list-item">
+            <span class="item-name">ردبول</span>
+            <div class="item-info">
+              <span class="item-price">60,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/energy-drink.png" alt="ردبول">
+            </div>
+          </div>
+          <div class="menu-list-item">
+            <span class="item-name">مونستر</span>
+            <div class="item-info">
+              <span class="item-price">65,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/energy-drink.png" alt="مونستر">
+            </div>
+          </div>
+          <div class="menu-list-item">
+            <span class="item-name">نسکافه</span>
+            <div class="item-info">
+              <span class="item-price">45,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/instant-coffee.png" alt="نسکافه">
+            </div>
+          </div>
+          <div class="menu-list-item">
+            <span class="item-name">شکلات داغ پرانرژی</span>
+            <div class="item-info">
+              <span class="item-price">55,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/hot-chocolate.png" alt="شکلات داغ">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ماکتل ها -->
+      <div class="menu-item">
+        <h3>ماکتل ها</h3>
+        <div class="menu-list">
+          <div class="menu-list-item">
+            <span class="item-name">موهیتو بدون الکل</span>
+            <div class="item-info">
+              <span class="item-price">50,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/mojito.png" alt="موهیتو">
+            </div>
+          </div>
+          <div class="menu-list-item">
+            <span class="item-name">پیناکولادا</span>
+            <div class="item-info">
+              <span class="item-price">55,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/cocktail.png" alt="پیناکولادا">
+            </div>
+          </div>
+          <div class="menu-list-item">
+            <span class="item-name">سانرایز</span>
+            <div class="item-info">
+              <span class="item-price">52,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/cocktail.png" alt="سانرایز">
+            </div>
+          </div>
+          <div class="menu-list-item">
+            <span class="item-name">بلوبری</span>
+            <div class="item-info">
+              <span class="item-price">58,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/cocktail.png" alt="بلوبری">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- گلاسه ها -->
+      <div class="menu-item">
+        <h3>گلاسه ها</h3>
+        <div class="menu-list">
+          <div class="menu-list-item">
+            <span class="item-name">میکس قهوه و بستنی</span>
+            <div class="item-info">
+              <span class="item-price">65,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/ice-coffee.png" alt="قهوه بستنی">
+            </div>
+          </div>
+          <div class="menu-list-item">
+            <span class="item-name">فراپه</span>
+            <div class="item-info">
+              <span class="item-price">60,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/frappe.png" alt="فراپه">
+            </div>
+          </div>
+          <div class="menu-list-item">
+            <span class="item-name">آفوگاتو</span>
+            <div class="item-info">
+              <span class="item-price">70,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/ice-cream-cone.png" alt="آفوگاتو">
+            </div>
+          </div>
+          <div class="menu-list-item">
+            <span class="item-name">میلک شیک</span>
+            <div class="item-info">
+              <span class="item-price">55,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/milk-shake.png" alt="میلک شیک">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- بستنی ها -->
+      <div class="menu-item">
+        <h3>بستنی ها</h3>
+        <div class="menu-list">
+          <div class="menu-list-item">
+            <span class="item-name">بستنی سنتی</span>
+            <div class="item-info">
+              <span class="item-price">45,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/ice-cream-bowl.png" alt="بستنی سنتی">
+            </div>
+          </div>
+          <div class="menu-list-item">
+            <span class="item-name">بستنی ایتالیایی</span>
+            <div class="item-info">
+              <span class="item-price">60,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/ice-cream-cone.png" alt="بستنی ایتالیایی">
+            </div>
+          </div>
+          <div class="menu-list-item">
+            <span class="item-name">ساندی بستنی</span>
+            <div class="item-info">
+              <span class="item-price">75,000 تومان</span>
+              <img src="https://img.icons8.com/ios-filled/50/ice-cream-sundae.png" alt="ساندی بستنی">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="special-offers" id="special-offers">
+    <div class="special-offers-container">
+      <h2 class="section-title">پیشنهادات ویژه هفتگی</h2>
+      <div class="offer-cards">
+        <div class="offer-card">
+          <div class="offer-badge">ویژه</div>
+          <h3>پک صبحانه کامل</h3>
+          <p>صبحانه کامل به همراه قهوه یا چای انتخابی شما</p>
+          <div class="offer-price">۱۲۰,۰۰۰ تومان</div>
+        </div>
+        <div class="offer-card">
+          <div class="offer-badge">تخفیف ۲۰٪</div>
+          <h3>کافه لیته هنری</h3>
+          <p>طراحی شده توسط باریستای حرفه‌ای ما با تزئینات خاص</p>
+          <div class="offer-price">۵۲,۰۰۰ تومان</div>
+        </div>
+        <div class="offer-card">
+          <div class="offer-badge">جدید</div>
+          <h3>بستنی قهوه ای</h3>
+          <p>ترکیب بستنی وانیلی با قهوه اسپرسوی تازه</p>
+          <div class="offer-price">۴۵,۰۰۰ تومان</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="about-section" class="suggestions">
+    <h2 class="section-title">درباره کافه سکوت</h2>
+    <div class="suggestions-list">
+      <div class="suggestion-item">
+        <h3>فلسفه ما</h3>
+        <p>ایجاد فضایی آرام برای استراحت و لذت بردن از بهترین نوشیدنی‌ها و غذاها</p>
+      </div>
+      <div class="suggestion-item">
+        <h3>مواد اولیه</h3>
+        <p>استفاده از باکیفیت‌ترین مواد اولیه و محصولات ارگانیک</p>
+      </div>
+      <div class="suggestion-item">
+        <h3>فضای کافه</h3>
+        <p>طراحی مینیمال و آرامش‌بخش با توجه به جزئیات</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact-section" class="contact">
+    <h2 class="section-title">تماس با ما</h2>
+    <form>
+      <input type="text" placeholder="نام شما" required>
+      <input type="email" placeholder="ایمیل شما" required>
+      <textarea rows="5" placeholder="پیام شما" required></textarea>
+      <input type="submit" value="ارسال پیام">
+    </form>
+  </section>
+
+  <footer id="footer">
+    <div class="footer-logo">سکوت</div>
+    <p>فضایی آرام برای لحظات ارزشمند شما</p>
+    
+    <div class="footer-info">
+      <div>
+        <h4>آدرس</h4>
+        <p>تهران، خیابان ولیعصر، پلاک ۱۲۳۴</p>
+      </div>
+      <div>
+        <h4>ساعات کاری</h4>
+        <p>هر روز از ۸ صبح تا ۱۲ شب</p>
+      </div>
+      <div>
+        <h4>تلفن</h4>
+        <p>۰۲۱-۱۲۳۴۵۶۷۸</p>
+      </div>
+    </div>
+    
+    <p style="margin-top: 2rem;">© ۱۴۰۲ کافه سکوت. تمامی حقوق محفوظ است.</p>
+  </footer>
+
+  <script>
+    // اسکرول نرم برای تمام لینک‌های داخلی
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // هدر چسبنده با افکت شیشه‌ای
+    const header = document.getElementById('stickyHeader');
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 100) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // فرم تماس
+    document.querySelector('form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('پیام شما با موفقیت ارسال شد. با تشکر از شما!');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
